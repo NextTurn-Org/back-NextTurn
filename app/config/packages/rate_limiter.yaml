@@ -1,0 +1,7 @@
+framework:
+    rate_limiter:
+        # Connexion (App\Service\UserLogin) : 3 échecs par email + IP -> bloqué 10 minutes
+        login:
+            policy: fixed_window
+            limit: 3
+            interval: '10 minutes'

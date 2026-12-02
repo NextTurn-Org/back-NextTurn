@@ -35,4 +35,10 @@ if [ -f composer.json ] && [ ! -d vendor ]; then
   run_as_owner composer install --no-interaction --prefer-dist
 fi
 
+# Clés JWT : générées si absentes
+if [ -f bin/console ] && [ ! -f config/jwt/private.pem ]; then
+  echo ">> clés JWT absentes : lexik:jwt:generate-keypair"
+  run_as_owner php bin/console lexik:jwt:generate-keypair --skip-if-exists
+fi
+
 exec docker-php-entrypoint "$@"
