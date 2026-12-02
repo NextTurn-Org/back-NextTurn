@@ -16,6 +16,14 @@ class UserDetailsRepository extends ServiceEntityRepository
         parent::__construct($registry, UserDetails::class);
     }
 
+    /**
+     * display name valable.
+     */
+    public function displayNameExists(string $displayName): bool
+    {
+        return $this->count(['displayName' => $displayName]) > 0;
+    }
+
 //    /**
 //     * @return UserDetails[] Returns an array of UserDetails objects
 //     */

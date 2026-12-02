@@ -6,6 +6,7 @@ use App\Repository\UserDetailsRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: UserDetailsRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_USER_DETAILS_DISPLAY_NAME', columns: ['display_name'])]
 class UserDetails
 {
     // PK = FK : l'identifiant de UserDetails est celui du User
